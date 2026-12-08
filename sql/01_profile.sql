@@ -1,7 +1,4 @@
 -- Step 2: Profile the raw data
--- Generated from the project guide. BigQuery Standard SQL, location EU.
-
--- ---------------------------------------------------------------
 -- 2.1 Events by month and type
 -- ---------------------------------------------------------------
 SELECT
@@ -35,7 +32,8 @@ SELECT
   MIN(event_time) AS first_event,
   MAX(event_time) AS last_event
 FROM bronze.events;
-
+--we're dropping [category] bc it's dead. we're not doing funnel by category
+-- brand 40% missing. "brand X converts best" means "best among brands we can see"
 -- ---------------------------------------------------------------
 -- 2.4 Exact duplicate rows
 -- ---------------------------------------------------------------
@@ -88,7 +86,7 @@ FROM (
 )
 GROUP BY sessions_band
 ORDER BY sessions_band;
-
+-- 680 users have 200+ sessions, over 9 sessions a week for five months, between them 297,788 sessions (6.6% of all). One user alone has 17,403 sessions and never buys. That's why 200 is the cut-off for "heavy users".
 -- ---------------------------------------------------------------
 -- 2.7 Busiest days
 -- ---------------------------------------------------------------
@@ -100,3 +98,4 @@ FROM bronze.events
 GROUP BY day
 ORDER BY events DESC
 LIMIT 10;
+ --Nov: 7/10 busiest days. 28–29 Nov is Thanksgiving and Black Friday, but the actual peak is 22 Nov — a week earlier. That suggests the shop runs its own promotional calendar rather than following the US retail one

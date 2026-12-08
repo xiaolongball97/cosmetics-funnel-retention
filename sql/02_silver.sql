@@ -1,6 +1,4 @@
 -- Step 3: Clean into silver
--- Generated from the project guide. BigQuery Standard SQL, location EU.
-
 -- ---------------------------------------------------------------
 -- 3.1 The clean event table
 -- ---------------------------------------------------------------
@@ -18,6 +16,9 @@ SELECT DISTINCT
   user_session
 FROM bronze.events;
 
+select * from silver.events
+limit 100
+
 -- ---------------------------------------------------------------
 -- 3.2 Heavy users
 -- ---------------------------------------------------------------
@@ -29,6 +30,9 @@ SELECT
 FROM silver.events
 GROUP BY user_id
 HAVING COUNT(DISTINCT user_session) >= 200;
+
+select count (*) from silver.heavy_users -- no purhcase probably bots
+
 
 -- ---------------------------------------------------------------
 -- 3.3 Data-quality log

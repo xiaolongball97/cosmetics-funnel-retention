@@ -1,6 +1,4 @@
 -- Step 4: Core gold tables
--- Generated from the project guide. BigQuery Standard SQL, location EU.
-
 -- ---------------------------------------------------------------
 -- 4.1 Sessions
 -- ---------------------------------------------------------------
@@ -12,11 +10,15 @@ SELECT
   COUNT(*) AS events,
   IF(COUNTIF(event_type = 'view') > 0, 1, 0) AS viewed,
   IF(COUNTIF(event_type = 'cart') > 0, 1, 0) AS carted,
+  IF(COUNTIF(event_type = 'remove_from_cart') > 0, 1, 0) AS removed,
   IF(COUNTIF(event_type = 'purchase') > 0, 1, 0) AS purchased,
   MIN(user_id) IN (SELECT user_id FROM silver.heavy_users) AS is_heavy_user
 FROM silver.events
 WHERE user_session IS NOT NULL
 GROUP BY user_session;
+
+select * from gold.sessions
+limit 100
 
 -- ---------------------------------------------------------------
 -- 4.2 Orders
