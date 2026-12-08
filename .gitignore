@@ -1,0 +1,25 @@
+# data — never commit
+*.parquet
+*.csv
+*.zip
+data/
+cosmetics_parquet/
+
+# credentials
+*.json
+.env
+service-account*.json
+application_default_credentials.json
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# editors / os
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
