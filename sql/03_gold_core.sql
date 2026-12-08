@@ -36,6 +36,9 @@ FROM silver.events
 WHERE event_type = 'purchase'
 GROUP BY user_id, user_session, event_time;
 
+select * from gold.orders
+limit 100
+
 -- ---------------------------------------------------------------
 -- 4.3 Customers
 -- ---------------------------------------------------------------
@@ -63,3 +66,11 @@ SELECT
   END AS segment
 FROM orders_with_first
 GROUP BY user_id, first_order_time;
+
+
+SELECT
+  COUNT(*) AS customers,
+  COUNTIF(orders > 1) AS more_than_one_order,
+  COUNTIF(repeat_order_time IS NOT NULL) AS came_back_later_day,
+  ROUND(100 * COUNTIF(repeat_order_time IS NOT NULL) / COUNT(*), 1) AS pct_came_back
+FROM gold.customers;
