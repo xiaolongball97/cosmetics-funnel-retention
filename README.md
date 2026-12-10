@@ -62,6 +62,3 @@ _To be written at step 10, once the BigQuery run confirms the figures._
 See `docs/data_quality.md` — 42% of brands missing, session ids reused across days,
 19% of purchasing sessions have no cart event, 131 negative prices.
 
-## AI assistance
-
-See `AI_LOG.md`.
